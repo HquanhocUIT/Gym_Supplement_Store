@@ -6,6 +6,7 @@ import { BrandMark } from '../components/Brand';
 import { getAccessToken } from '../lib/authToken';
 import { getCart } from '../lib/cartApi';
 import SiteSearch from '../components/SiteSearch';
+import ZaloChatLink from '../components/ZaloChatLink';
 
 function PublicLayout() {
   const [hasToken, setHasToken] = useState(() => Boolean(getAccessToken()));
@@ -97,11 +98,12 @@ function PublicLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 pt-8 pb-24 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <BrandMark />
           <p className="text-sm font-medium text-ink-soft">Train well. Live stronger.</p>
         </div>
       </footer>
+      <ZaloChatLink />
     </div>
   );
 }

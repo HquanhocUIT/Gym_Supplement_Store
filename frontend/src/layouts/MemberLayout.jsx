@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { BrandMark } from '../components/Brand.jsx'
 import { useAuth } from '../contexts/AuthContext'
+import ZaloChatLink from '../components/ZaloChatLink'
 
 function MemberLayout() {
   const { user, logout } = useAuth()
@@ -45,11 +46,12 @@ function MemberLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-line bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-muted sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 pt-6 pb-24 text-xs text-muted sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2"><Dumbbell size={15} aria-hidden="true" /> Your training, your pace.</span>
           <Link className="inline-flex min-h-11 items-center gap-1 font-bold text-ink hover:text-brand-700" to="/shop">Browse the store <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </div>
       </footer>
+      <ZaloChatLink />
     </div>
   )
 }
